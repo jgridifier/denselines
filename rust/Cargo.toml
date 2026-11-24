@@ -1,0 +1,32 @@
+[package]
+name = "denselines"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Gap-safe, weighted, streaming DenseLines (normalised line density) core, with optional Python bindings"
+license = "MIT"
+repository = "https://github.com/jgridifier/denselines"
+homepage = "https://github.com/jgridifier/denselines"
+documentation = "https://github.com/jgridifier/denselines/blob/main/docs/api.md"
+readme = "README.md"
+keywords = ["density", "time-series", "visualization", "bresenham", "python"]
+categories = ["visualization", "science", "algorithms"]
+authors = ["Jared Gridley"]
+exclude = ["target"]
+
+[lib]
+name = "denselines"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# Python bindings (built by maturin; `cargo test` runs without them).
+python = ["dep:pyo3", "pyo3/extension-module", "pyo3/abi3-py39"]
+
+[dependencies]
+rayon = "1.10"
+pyo3 = { version = "0.29", optional = true }
+
+[[example]]
+name = "dl_cli"
+path = "examples/dl_cli.rs"

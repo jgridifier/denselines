@@ -1,0 +1,57 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "denselines"
+version = "0.1.0"
+description = "DenseLines for many time series, with a built-in judging layer (diagnostics and a shuffle null) for people and agents"
+readme = "README.md"
+license = { text = "MIT" }
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Jared Gridley" }]
+maintainers = [{ name = "Jared Gridley" }]
+keywords = ["densitylines", "time-series", "visualization", "density", "diagnostics", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dip = ["diptest>=0.8"]
+dev = ["pytest>=7", "scipy", "matplotlib>=3.5", "diptest>=0.8", "maturin>=1.5,<2"]
+
+[project.urls]
+Homepage = "https://github.com/jgridifier/denselines"
+Documentation = "https://github.com/jgridifier/denselines/blob/main/docs/api.md"
+Repository = "https://github.com/jgridifier/denselines"
+Issues = "https://github.com/jgridifier/denselines/issues"
+Changelog = "https://github.com/jgridifier/denselines/blob/main/CHANGELOG.md"
+
+[tool.maturin]
+python-source = "python"
+module-name = "denselines._core"
+manifest-path = "rust/Cargo.toml"
+features = ["python"]
+include = [{ path = "LICENSE", format = "sdist" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
