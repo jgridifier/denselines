@@ -43,7 +43,7 @@ impl Acc {
     fn new(w: usize, h: usize) -> Self {
         Acc { grid: vec![0.0; w * h], live: vec![0; w], wmass: vec![0.0; w], px: Vec::new(), cnt: vec![0; w] }
     }
-    fn add(&mut self, s: &[f32], wt: f64, xs: Option<&[f32]>, w: usize, h: usize) {
+    fn add(&mut self, s: &[f32], wt: f64, xs: Option<&[f32]>, w: usize, h: usize, normalise: bool) {
         // a series is a run of finite y-pixels; NaN (absent) breaks the line: no segment touches a NaN vertex
         self.px.clear();
         for x in 0..s.len().saturating_sub(1) {
@@ -58,7 +58,7 @@ impl Acc {
         self.px.dedup();
         for &(x, _) in &self.px { self.cnt[x as usize] += 1; }
         for &(x, y) in &self.px {
-            let c = self.cnt[x as usize] as f64;
+            let c = if normalise { self.cnt[x as usize] as f64 } else { 1.0 };
             self.grid[y as usize * w + x as usize] += wt / c;
         }
         let mut last = u32::MAX;
@@ -78,12 +78,17 @@ impl Acc {
 /// `weights` defaults to 1 for every series. `xs` optionally gives the pixel x-position of each vertex
 /// (shared by all series, length >= series length); default is vertex j at column j.
 pub fn density<S: AsRef<[f32]> + Sync>(series: &[S], weights: Option<&[f64]>, xs: Option<&[f32]>, width: usize, height: usize) -> Density {
+    density_opts(series, weights, xs, width, height, true)
+}
+
+/// As [`density`]; with `normalise = false` each series contributes its binary image (weight per pixel).
+pub fn density_opts<S: AsRef<[f32]> + Sync>(series: &[S], weights: Option<&[f64]>, xs: Option<&[f32]>, width: usize, height: usize, normalise: bool) -> Density {
     let acc = series
         .par_iter()
         .enumerate()
         .fold(|| Acc::new(width, height), |mut a, (i, s)| {
             let wt = weights.map_or(1.0, |w| w[i]);
-            a.add(s.as_ref(), wt, xs, width, height);
+            a.add(s.as_ref(), wt, xs, width, height, normalise);
             a
         })
         .reduce(|| Acc::new(width, height), |a, b| a.merge(b));

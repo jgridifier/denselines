@@ -6,7 +6,7 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
-use crate::core::{density as core_density, Density, Streamer as CoreStreamer};
+use crate::core::{density_opts, Density, Streamer as CoreStreamer};
 
 /// SAFETY contract: `ptr` addresses `len` live, initialised, properly aligned `T`s for the duration of the call.
 unsafe fn slice_of<'a, T>(ptr: usize, len: usize) -> PyResult<&'a [T]> {
@@ -41,10 +41,10 @@ fn pack<'py>(py: Python<'py>, d: &Density) -> (Bound<'py, PyBytes>, Bound<'py, P
 mod _core {
     use super::*;
 
-    /// density(values_ptr, n, t, weights_ptr|0, xs_ptr|0, width, height) -> (grid, live, wmass) bytes.
+    /// density(values_ptr, n, t, weights_ptr|0, xs_ptr|0, width, height[, normalise]) -> (grid, live, wmass) bytes.
     /// `values` is n x t C-contiguous float32 (NaN = absent), `weights` n float64, `xs` t float32.
     #[pyfunction]
-    #[pyo3(signature = (values, n, t, weights, xs, width, height))]
+    #[pyo3(signature = (values, n, t, weights, xs, width, height, normalise=true))]
     fn density<'py>(
         py: Python<'py>,
         values: usize,
@@ -54,11 +54,12 @@ mod _core {
         xs: usize,
         width: usize,
         height: usize,
+        normalise: bool,
     ) -> PyResult<(Bound<'py, PyBytes>, Bound<'py, PyBytes>, Bound<'py, PyBytes>)> {
         let rows = rows_of(values, n, t)?;
         let w = opt_slice::<f64>(weights, n)?;
         let x = opt_slice::<f32>(xs, t)?;
-        let d = py.detach(|| core_density(&rows, w, x, width, height));
+        let d = py.detach(|| density_opts(&rows, w, x, width, height, normalise));
         Ok(pack(py, &d))
     }
 

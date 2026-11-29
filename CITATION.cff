@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the paper and the software."
+type: software
+title: "denselines"
+abstract: "DenseLines density chart for many time series, with a judging layer."
+version: "0.1.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/jgridifier/denselines"
+url: "https://jgridifier.github.io/denselines/"
+authors:
+  - family-names: Gridley
+    given-names: Jared
+    orcid: ""
+references:
+  - type: article
+    title: "Visualizing a Million Time Series with the Density Line Chart"
+    authors:
+      - family-names: Moritz
+        given-names: Dominik
+      - family-names: Fisher
+        given-names: Danyel
+    year: 2018
+    url: "https://arxiv.org/abs/1808.06019"
+    notes: "arXiv:1808.06019"
+  - type: software
+    title: "line-density-rust"
+    authors:
+      - family-names: Moritz
+        given-names: Dominik
+    version: "@083890c"
+    url: "https://github.com/domoritz/line-density-rust"
+    notes: >
+      Original Rust implementation used as parity oracle (run as a separate binary;
+      no source code copied).

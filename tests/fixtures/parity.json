@@ -1,0 +1,32 @@
+{
+ "100": {
+  "n": 100,
+  "width": 60,
+  "height": 50,
+  "max_rel": 5.609356206574732e-16,
+  "colsum_max_dev": 5.684341886080802e-14,
+  "nan_count": 0,
+  "live_all_n": true,
+  "pass": true
+ },
+ "500": {
+  "n": 500,
+  "width": 60,
+  "height": 50,
+  "max_rel": 2.5250007531047046e-15,
+  "colsum_max_dev": 1.7053025658242404e-13,
+  "nan_count": 0,
+  "live_all_n": true,
+  "pass": true
+ },
+ "gap_case": {
+  "series": 50,
+  "stopping_at_30": 10,
+  "nan_count": 0,
+  "live_col_31": 40,
+  "live_col_29": 50,
+  "colsum_col40": 40.0,
+  "colsum_col29": 50.0,
+  "pass": true
+ }
+}

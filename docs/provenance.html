@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provenance · denselines</title>
+<meta name="description" content="How denselines was built">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/denselines/blob/main/llms.txt" title="llms.txt">
+
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>denselines</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/denselines">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">Provenance</p>
+<h1>How this was built</h1>
+<p class="lede">Built by AI coding agents from the published papers, benchmarked against the original code, and released as an independent implementation.</p>
+</section>
+<main>
+<article class="prose">
+<!-- Facts only. Legal analysis never goes on GitHub. -->
+<div class="cards">
+  <div class="card"><h3>From the papers</h3><p>denselines was written by AI coding agents (Anthropic Claude Sonnet (Claude Code)) working from the published papers and the original's public documentation.</p></div>
+  <div class="card"><h3>Benchmarked, not copied</h3><p>The original (line-density-rust) was run only as a separate program on synthetic inputs, to compare numbers.</p></div>
+  <div class="card"><h3>Independent</h3><p>No source code from the original was copied or translated. denselines is MIT-licensed; see <a href="https://github.com/jgridifier/denselines/blob/main/NOTICE">NOTICE</a>.</p></div>
+</div>
+<h2>Credit</h2>
+<p>The DenseLines method is by Dominik Moritz and Danyel Fisher (2018, arXiv:1808.06019), who also published the original <a href="https://github.com/domoritz/line-density-rust">line-density-rust</a> reference implementation. denselines is an independent reimplementation from the paper; no source code was copied. The methods are &copy; their authors; please cite the original papers (see <a href="cite.html">Cite</a>).</p>
+<h2>Process</h2>
+<p>Written by AI coding agents from the published paper (arXiv:1808.06019). The original line-density-rust binary (@083890c) was used only as a black-box parity oracle; no source code was copied or translated. The numpy oracle (oracle/numpy_port_reference.py) was written independently from the paper. All research runs are pre-registered in research/. Status log: <a href="https://github.com/jgridifier/denselines/blob/main/STATUS.md">STATUS.md</a>.</p>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>denselines</h4><p>DenseLines density chart for many time series, with a built-in judging layer</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/denselines/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/denselines/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/denselines">Repository</a><a href="https://github.com/jgridifier/denselines/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/denselines/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/denselines/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

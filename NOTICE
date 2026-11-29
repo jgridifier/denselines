@@ -1,0 +1,28 @@
+denselines
+Copyright (c) 2026 Jared Gridley. Licensed under the MIT License (see LICENSE).
+
+Provenance and independence
+---------------------------
+denselines was written by AI coding agents (Anthropic Claude Code) working from
+the published paper:
+
+  Moritz D & Fisher D (2018). Visualizing a Million Time Series with the Density
+  Line Chart. arXiv:1808.06019.
+
+It is an independent implementation: no source code from the original Rust
+package line-density-rust was copied or translated.
+
+The original line-density-rust binary (@083890c) was used only as a black-box
+parity oracle, run as a separate process. It is not bundled with or required
+by this package.
+
+An independent Python re-implementation of the core algorithm
+(oracle/numpy_port_reference.py) was written from the paper to verify
+correctness; it is used as an intermediate parity reference in the test suite.
+
+Built by AI coding agents from the paper; benchmarked against the original
+implementation; an independent implementation.
+
+Credit
+------
+The DenseLines method is due to Dominik Moritz and Danyel Fisher.

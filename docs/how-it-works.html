@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works · denselines</title>
+<meta name="description" content="How denselines works: intuition and math">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/denselines/blob/main/llms.txt" title="llms.txt">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>denselines</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/denselines">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">How it works</p>
+<h1>Bresenham rasterisation + per-pixel accumulation</h1>
+<p class="lede">Each series is drawn as a line in pixel space using Bresenham's algorithm. At every pixel the count (or weight) is accumulated. After all series are processed, each column is divided by the column's total to give a density that sums to 1.</p>
+</section>
+<main>
+<article class="prose">
+<nav class="toc" aria-label="On this page"><a href="#intuition">The intuition</a><a href="#math">The math</a><a href="#null">The null and the test</a><a href="#assumptions">Assumptions</a></nav>
+<h2 id="intuition">The intuition</h2>
+<p>Think of projecting every series onto a vertical strip for each time step. If you shade each pixel in proportion to how many series pass through it, you get a heatmap that shows the full marginal distribution at every step—not just the mean or the interquartile range. DenseLines does exactly this, but handles variable-length series (gaps become zero-density columns, not NaN), optional per-series weights, and an arbitrary x-axis mapping.</p>
+<figure>
+<div class="ph">Concept figure: a real plot from the package on SYNTHETIC data (or Grok Imagine art)</div>
+<figcaption><b>Figure 1.</b> Concept: each series traces a path from left to right; pixels on that path accumulate density. The result reveals the shape of the distribution at every time step.</figcaption>
+</figure>
+<h2 id="math">The math</h2>
+<p>Write inline math as \( x_t \) and display math between double dollars:</p>
+$$ D = \frac{\sum (s_{ij}+s_{jk})\,(1-\theta_{ijk}/180)}{\sum (s_{ij}+s_{jk})} $$
+<p>For N series $y_1, \ldots, y_N$ mapped to pixel rows $p_i(t) \in \{0, \ldots, H-1\}$ and columns $c(t) \in \{0, \ldots, W-1\}$, the density at pixel $(r, c)$ is $D(r,c) = \frac{\sum_{i} w_i \,\mathbf{1}[p_i(t_c) = r]}{\sum_{i} w_i \,\mathbf{1}[i \text{ live at } c]}$ where the denominator counts only series that have a valid value in column $c$. Gap columns (all series are NaN) get density 0, not NaN.</p>
+<h2 id="null">The null and the test</h2>
+<p>The year-shuffle null permutes each series' own residuals (mean subtracted, then column residuals shuffled within that series), restoring the per-series mean. This preserves the marginal distribution of each series while destroying temporal structure. The envelope statistic $S_1$ compares the original chart's column-quantile curve to the shuffled distribution; because DenseLines of autocorrelated data looks systematically different from shuffled versions even without branching, this check is <em>informational only</em> and is not counted in the verdict. The branch test fits a two-component Gaussian mixture to the per-series half-panel means under the original and under each shuffle; a likelihood-ratio statistic is compared to a calibrated 95th-percentile critical value.</p>
+<h2 id="assumptions">Assumptions</h2>
+<ul><li>Series are measured on a common time grid (or mapped to common pixel columns via <code>xs=</code>).</li><li>The data-generating process is exchangeable across series conditional on the null (year-shuffle residuals within each series); strong individual autocorrelation within a series is preserved, but cross-series temporal covariance is not.</li></ul>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>denselines</h4><p>DenseLines density chart for many time series, with a built-in judging layer</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/denselines/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/denselines/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/denselines">Repository</a><a href="https://github.com/jgridifier/denselines/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/denselines/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/denselines/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

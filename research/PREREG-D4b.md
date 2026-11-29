@@ -64,4 +64,20 @@ judging page. Do not re-run to try to fix it; report the result honestly.
 
 ---
 
-## Addendum — results (added after the run; text above unchanged)
+## Addendum — results (added 2026-11-29; text above unchanged)
+
+Ran as written with `research/size_check_D4b.json` as the results file (seed 20261129, 1,000 null
+replicates per N, same `em2`/`sim_resid` as the power study).
+
+| N   | rejects / 1000 | rate  | Wilson 95% CI      | pass?   |
+|-----|---------------|-------|--------------------|---------|
+| 200 | 50 / 1000     | 0.050 | [0.038, 0.065]     | **yes** |
+| 500 | 47 / 1000     | 0.047 | [0.036, 0.062]     | **yes** |
+
+Both N values fall in [0.03, 0.07]; the calibrated critical values have proper size on fresh null
+data from the same DGP. The branch-LRT verdict in `null_test()` is reliable for data that resembles
+this DGP (T ≈ 6, AR-like time structure, Gaussian noise).
+
+**Caveat (unchanged from power study):** the DGP used here (T=6 random walk, Gaussian increments)
+may not match every real dataset. The shuffle-null p-value in `null_test()` self-calibrates for any
+DGP, but the power table in `docs/HOW_TO_JUDGE.md` applies only to this family.

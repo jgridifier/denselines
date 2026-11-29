@@ -1,0 +1,42 @@
+# denselines
+
+> DenseLines density chart for many time series, with a built-in judging layer.
+> Method: Moritz & Fisher (2018, arXiv:1808.06019). Independent implementation.
+
+This file points coding agents at the canonical docs.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): purpose, repo map, setup, invariants, key numbers
+- [README.md](README.md): what it is, install, quickstart, citations
+
+## Package
+
+- [docs/api.md](docs/api.md): full API reference (compute, pixel_range, diagnostics, null_test)
+- [docs/HOW_TO_JUDGE.md](docs/HOW_TO_JUDGE.md): how to interpret results, checks, power table, failure modes
+- [python/denselines/](python/denselines/): package source
+
+## Project status
+
+- [CHANGELOG.md](CHANGELOG.md)
+- [CITATION.cff](CITATION.cff)
+- [LICENSE](LICENSE)
+- [NOTICE](NOTICE): provenance and independence
+
+## Research (frozen)
+
+- [research/PREREG-D4b.md](research/PREREG-D4b.md): independent size check pre-registration
+- [research/power/PREREG_POWER.md](research/power/PREREG_POWER.md): power study design
+- [research/power/d4_results.json](research/power/d4_results.json): power study results
+- [research/size_check_D4b.json](research/size_check_D4b.json): independent size check results
+
+## Site
+
+- Live: https://jgridifier.github.io/denselines/
+- [docs/index.html](docs/index.html): overview
+- [docs/judging.html](docs/judging.html): judging guide
+- [docs/benchmarks.html](docs/benchmarks.html): benchmark charts
+
+## Skills
+
+- [SKILL.md](SKILL.md): when to use, the call, how to judge, when not to use

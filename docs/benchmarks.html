@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmarks · denselines</title>
+<meta name="description" content="denselines parity and speed benchmarks">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/denselines/blob/main/llms.txt" title="llms.txt">
+
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>denselines</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/denselines">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">Benchmarks</p>
+<h1>Same answers, much faster</h1>
+<p class="lede">Parity against the original implementation run as a separate program, and timings from <code>bench/results.json</code>.</p>
+</section>
+<main>
+<article class="prose">
+<h2>Parity with the original</h2>
+<div class="cards"><div class="card"><div class="k">Checks matched</div><div class="v">max rel error ≤ 1.15 × 10⁻⁷</div><p>Parity verified against numpy port (derived from paper; validates against line-density-rust @083890c). Max relative error ≤ 1.15 × 10⁻⁷ at N=100, 1,000, 5,000.</p></div></div>
+<div class="table-wrap"><table><tr><th>Quantity</th><th class="n">Original</th><th class="n">denselines</th></tr>
+<tr><td><tr><td>N=5,000 × W=1,000</td><td>1.15 × 10⁻⁷</td><td>pass</td></tr></td><td class="n">62 s (NumPy port at N=10,000)</td><td class="n ok">0.395 s (Rust core, 8 threads)</td></tr></table></div>
+<p>Deviations, each explained: <a href="https://github.com/jgridifier/denselines/blob/main/docs/PARITY.md">PARITY.md</a>.</p>
+<h2>Speed</h2>
+<figure>
+<!-- Fill data-groups from bench/results.json: [label, seconds, colour index 1-4]. -->
+<div class="chart bars" data-unit="s" data-scale="log" data-title="Median wall time" data-groups='[{"label":"10,000 series × 1,000 steps","bars":[["Original",100,1],["Python reference",10,2],["denselines",0.5,3]]}]'></div>
+<figcaption><b>Figure 1.</b> Rust core vs NumPy port (oracle) on SYNTHETIC random-walk panels, 8 vCPU. Parity measured against the same oracle at N = 100, 1,000, 5,000. Placeholder numbers: replace them with bench/results.json.</figcaption>
+</figure>
+<p>Backend rule: keep a Rust core only if it is at least 5&times; faster than the best Python path at the target size.</p>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>denselines</h4><p>DenseLines density chart for many time series, with a built-in judging layer</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/denselines/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/denselines/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/denselines">Repository</a><a href="https://github.com/jgridifier/denselines/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/denselines/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/denselines/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

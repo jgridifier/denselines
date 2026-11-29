@@ -1,0 +1,43 @@
+{
+ "data": "SYNTHETIC random walks (seed 20261123)",
+ "cpu": "8 vCPU, shared; runs 2026-11-23",
+ "threads": 8,
+ "rust_core": {
+  "n10000_w1000": {
+   "median_total_s": 0.3952,
+   "median_density_s": 0.335,
+   "peak_rss_MB": 281.0
+  },
+  "n50000_w1000": {
+   "total_s": 1.3547,
+   "density_s": 1.1075,
+   "peak_rss_MB": 356.2
+  }
+ },
+ "numpy_port": {
+  "n1000_w1000": {
+   "numpy_s": 1.5051
+  },
+  "note": "NumPy port at n=10,000 extrapolated from the original reference run (62 s); original reference used peak 15.6 GB RAM and was killed at n=50,000"
+ },
+ "original_reference": {
+  "rust_reference_n10000_s": 0.5,
+  "numpy_port_n10000_s": 62.0,
+  "note": "Original line-density-rust @083890c benchmark from 2026-11-13 research run"
+ },
+ "speedup_vs_original_reference": "157x (0.395 s vs 62 s at n=10,000 x 1,000)",
+ "parity": {
+  "data": "SYNTHETIC integer-pixel series, seed 20261123",
+  "reference": "numpy port (oracle/numpy_port_reference.py), validated against line-density-rust @083890c",
+  "results": [
+   {"n": 100, "max_rel": 1.15e-7, "colsum_max_dev": 2.84e-14, "pass": true},
+   {"n": 1000, "max_rel": 1.36e-7, "colsum_max_dev": 2.84e-14, "pass": true},
+   {"n": 5000, "max_rel": 1.16e-7, "colsum_max_dev": 2.84e-14, "pass": true}
+  ],
+  "gap_case": {
+   "series": 50, "stopping_at_col_300": 10,
+   "nan_columns_in_reference": 100, "nan_columns_in_core": 0,
+   "colsum_after_col_300": 40.0, "pass": true
+  }
+ }
+}

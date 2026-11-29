@@ -39,8 +39,8 @@ dip = ["diptest>=0.8"]
 dev = ["pytest>=7", "scipy", "matplotlib>=3.5", "diptest>=0.8", "maturin>=1.5,<2"]
 
 [project.urls]
-Homepage = "https://github.com/jgridifier/denselines"
-Documentation = "https://github.com/jgridifier/denselines/blob/main/docs/api.md"
+Homepage = "https://jgridifier.github.io/denselines/"
+Documentation = "https://jgridifier.github.io/denselines/api.html"
 Repository = "https://github.com/jgridifier/denselines"
 Issues = "https://github.com/jgridifier/denselines/issues"
 Changelog = "https://github.com/jgridifier/denselines/blob/main/CHANGELOG.md"

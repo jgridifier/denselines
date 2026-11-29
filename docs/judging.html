@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to judge the output · denselines</title>
+<meta name="description" content="How to judge denselines output: diagnostics, nulls, failure modes, minimum data">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/denselines/blob/main/llms.txt" title="llms.txt">
+
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>denselines</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/denselines">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">How to judge the output</p>
+<h1>Trust it only when the checks say so</h1>
+<p class="lede">Every result comes with <code>.diagnostics()</code> and <code>.null_test()</code>, each returning pass, warn or fail with a reason. This page says what each one means.</p>
+</section>
+<main>
+<article class="prose">
+<nav class="toc" aria-label="On this page"><a href="#diagnostics">Diagnostics</a><a href="#null">The null test</a><a href="#failure">Failure modes</a><a href="#minimum">Minimum data size</a><a href="#notuse">When not to use it</a></nav>
+<h2 id="diagnostics">Diagnostics</h2>
+<div class="table-wrap"><table>
+<tr><th>Check</th><th>What it looks at</th><th>Pass</th><th>Warn</th><th>Fail</th></tr>
+<tr><td><code>sparse_cols</code></td><td>Fraction of columns with fewer than 5 live series</td><td><span class="chip pass">pass</span> ≤ 0.10 — enough series in every column for a stable density estimate</td><td><span class="chip warn">warn</span> 0.10–0.25 — some columns are thin; interpret with caution</td><td><span class="chip fail">fail</span> &gt; 0.25 — too many sparse columns; density estimates are unreliable</td></tr>
+</table></div>
+<h2 id="null">The null test</h2>
+<p>The null test permutes each series' own temporal residuals and measures how different the original chart looks from the null distribution. <code>branch_lrt</code> uses a two-component Gaussian mixture likelihood-ratio test, calibrated at the 95th percentile over 500 null panels (seed 20261124). The critical value is stored in the package and is an independent-size-checked estimate (5.0 % at N=200, 4.7 % at N=500).</p>
+<div class="callout"><p><b>Reading the p-value.</b> p &lt; 0.05 → <strong>fail</strong> (statistically significant branching detected). p 0.05–0.10 → <strong>warn</strong> (marginal). p ≥ 0.10 → <strong>pass</strong> (no significant branching).</p></div>
+<h2 id="failure">Failure modes</h2>
+<ul><li><b>Insufficient series (N &lt; 500).</b> The mixture-LRT is under-powered below 500 series for 2-SD branches. <code>diagnostics()</code> will warn if N &lt; 500 (the <code>min_data</code> check).</li></ul>
+<h2 id="minimum">Minimum data size</h2>
+<p>From the pre-registered power study (<a href="https://github.com/jgridifier/denselines/blob/main/research/power/PREREG_POWER.md">results</a>):</p>
+<div class="cards"><div class="card"><div class="k">Minimum</div><div class="v">500 series</div><p>Power study (research/power/PREREG_POWER.md, seed 20261124, R=500 null panels × R=2000 truth panels) finds ≥ 80 % power for <code>branch_lrt</code> at N = 500 for a 2-SD branch. At N = 200, power is 36 % at 2 SD and 99 % at 3 SD. Use at least 500 series for reliable detection of modest branches.</p></div></div>
+<figure><div class="ph">Power curve: real numbers from the power study (use a data-driven .chart.lines)</div><figcaption><b>Figure 1.</b> LRT power vs number of series for 1.5-, 2-, and 3-SD branch magnitudes (T=6 half-panel). Pre-registered, seed 20261124.</figcaption></figure>
+<h2 id="notuse">When not to use it</h2>
+<ul><li>Panels with fewer than 50 series or fewer than 6 time steps — the density grid will be meaningless and the null test will return unreliable p-values.</li></ul>
+<p>Agents read the same content in <a href="https://github.com/jgridifier/denselines/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a>.</p>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>denselines</h4><p>DenseLines density chart for many time series, with a built-in judging layer</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/denselines/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/denselines/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/denselines/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/denselines">Repository</a><a href="https://github.com/jgridifier/denselines/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/denselines/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/denselines/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
