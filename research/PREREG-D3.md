@@ -9,7 +9,7 @@ Written Monday 2026-11-23, about 2:55 PM ET, **before** the study was run; commi
 
 **Clusters on (the generator's planted clusters, unchanged).** Metric: mean over columns of the 1-D Wasserstein-1 distance (log units) between each noisy chart's column distribution and the truth chart's column distribution (`emd` in the 11-13 script). **Bar:** DenseLines W1 < unnormalised W1 on **both** mocks.
 
-**Clusters off (years shuffled within program).** For each of 200 shuffles (seeds 20261123 + k, k = 0…199), permute each unit's observed log actuals across its own observed years. Compute the residual R = (V − program mean) − column median, as in the 11-13 D2 branch brush, and run the Hartigan dip test (Python `diptest` 0.12.0, `diptest.diptest`, default p-value) on R in the last year for programs observed in that year. A branch is "flagged" when p < 0.05. **Bar:** flagged in ≤ 5% of the 200 shuffles (≤ 10), on each mock.
+**Clusters off (years shuffled within unit).** For each of 200 shuffles (seeds 20261123 + k, k = 0…199), permute each unit's observed log actuals across its own observed years. Compute the residual R = (V − unit mean) − column median, as in the 11-13 D2 branch brush, and run the Hartigan dip test (Python `diptest` 0.12.0, `diptest.diptest`, default p-value) on R in the last year for units observed in that year. A branch is "flagged" when p < 0.05. **Bar:** flagged in ≤ 5% of the 200 shuffles (≤ 10), on each mock.
 
 Reported but not scored: the same dip test on the unshuffled regenerated mocks (whether the planted clusters show as a branch), and the total-variation distance to truth.
 

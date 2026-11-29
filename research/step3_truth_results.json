@@ -1,6 +1,6 @@
 {
  "prereg": "runs/2026-11-23-build/PREREG-D3.md",
- "data": "SYNTHETIC Q2 mock ZBB regenerated with seed 20261123",
+ "data": "SYNTHETIC mock datasets regenerated with seed 20261123",
  "mocks": {
   "mock_A": {
    "n_series": 1052,
