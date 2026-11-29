@@ -17,11 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install maturin and build
-        run: |
-          pip install maturin
-          maturin develop --release
-      - name: Install dev dependencies
+      - name: Install package and dev dependencies
         run: pip install -e ".[dev]"
       - run: pytest -q
 
