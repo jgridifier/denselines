@@ -21,3 +21,8 @@ Initial release.
 - Full test suite (48 tests, Python 3.10–3.13 Linux CI).
 - GitHub Pages site: nine pages built from the library-site template.
 - AGENTS.md, llms.txt, docs/api.md, docs/HOW_TO_JUDGE.md, SKILL.md, NOTICE, CITATION.cff.
+
+## Unreleased
+- Site: replaced the remaining figure placeholders with real package output (example, concept, power curve); the worked example and quickstart pages now show the real output of the code beside them (the example is a `warn`, p = 0.020, not a `fail`).
+- Docs: p-value reading on the site and in SKILL.md now matches the code (p > 0.05 pass, 0.01 < p <= 0.05 warn, p <= 0.01 fail).
+- Added `research/power/d4_results.json` (raw power-study output) and `examples/plot_site.py`; `examples/agent_quickstart.py` is now 10 lines.

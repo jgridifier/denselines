@@ -42,8 +42,8 @@ result = dl.compute(S, width=200, height=100)
 | `sparse_cols` | fail | > 25 % sparse columns; density unreliable |
 | `weight_conc` | warn | one series holds > 20 % of total weight |
 | `gap_frac` | warn | > 20 % of values are NaN (gap) |
-| `branch_lrt` | fail | mixture-LRT p < 0.05 — statistically significant branch |
-| `branch_lrt` | warn | p 0.05–0.10 — marginal branch signal |
+| `branch_lrt` | fail | year-shuffle p ≤ 0.01 — strong evidence of a branch |
+| `branch_lrt` | warn | 0.01 < p ≤ 0.05 — marginal branch signal |
 | `envelope` | informational | year-shuffle envelope; always informational (not in verdict) |
 
 The `.verdict` on `Report` is the worst formal (non-informational) check.

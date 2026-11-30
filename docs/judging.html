@@ -45,13 +45,13 @@
 </table></div>
 <h2 id="null">The null test</h2>
 <p>The null test permutes each series' own temporal residuals and measures how different the original chart looks from the null distribution. <code>branch_lrt</code> uses a two-component Gaussian mixture likelihood-ratio test, calibrated at the 95th percentile over 500 null panels (seed 20261124). The critical value is stored in the package and is an independent-size-checked estimate (5.0 % at N=200, 4.7 % at N=500).</p>
-<div class="callout"><p><b>Reading the p-value.</b> p &lt; 0.05 → <strong>fail</strong> (statistically significant branching detected). p 0.05–0.10 → <strong>warn</strong> (marginal). p ≥ 0.10 → <strong>pass</strong> (no significant branching).</p></div>
+<div class="callout"><p><b>Reading the p-value.</b> p &gt; 0.05 → <strong>pass</strong> (consistent with the shuffle null). 0.01 &lt; p ≤ 0.05 → <strong>warn</strong> (marginal). p ≤ 0.01 → <strong>fail</strong> (strong evidence of a branch).</p></div>
 <h2 id="failure">Failure modes</h2>
 <ul><li><b>Insufficient series (N &lt; 500).</b> The mixture-LRT is under-powered below 500 series for 2-SD branches. <code>diagnostics()</code> will warn if N &lt; 500 (the <code>min_data</code> check).</li></ul>
 <h2 id="minimum">Minimum data size</h2>
 <p>From the pre-registered power study (<a href="https://github.com/jgridifier/denselines/blob/main/research/power/PREREG_POWER.md">results</a>):</p>
 <div class="cards"><div class="card"><div class="k">Minimum</div><div class="v">500 series</div><p>Power study (research/power/PREREG_POWER.md, seed 20261124, R=500 null panels × R=2000 truth panels) finds ≥ 80 % power for <code>branch_lrt</code> at N = 500 for a 2-SD branch. At N = 200, power is 36 % at 2 SD and 99 % at 3 SD. Use at least 500 series for reliable detection of modest branches.</p></div></div>
-<figure><div class="ph">Power curve: real numbers from the power study (use a data-driven .chart.lines)</div><figcaption><b>Figure 1.</b> LRT power vs number of series for 1.5-, 2-, and 3-SD branch magnitudes (T=6 half-panel). Pre-registered, seed 20261124.</figcaption></figure>
+<figure><img src="assets/power-curve.png" alt="Power of the branch LRT against number of series" style="width:100%;border-radius:12px"><figcaption><b>Figure 1.</b> LRT power vs number of series for 1.5-, 2-, and 3-SD branch magnitudes (T=6 half-panel). Pre-registered, seed 20261124.</figcaption></figure>
 <h2 id="notuse">When not to use it</h2>
 <ul><li>Panels with fewer than 50 series or fewer than 6 time steps — the density grid will be meaningless and the null test will return unreliable p-values.</li></ul>
 <p>Agents read the same content in <a href="https://github.com/jgridifier/denselines/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a>.</p>

@@ -48,23 +48,22 @@ pip install -e ".[fast]"</code></pre>
 import denselines as dl
 
 rng = np.random.default_rng(42)
-S = rng.standard_normal((500, 24)).cumsum(axis=1).astype(np.float32)
+Y = np.sin(np.linspace(0, 2 * np.pi, 24)) + np.cumsum(rng.normal(0, 0.15, (500, 24)), axis=1)
 
-# compute density grid
-result = dl.compute(S, width=200, height=100)
-print(result.grid.shape)   # (100, 200)
-
-# check data quality
-diag = dl.diagnostics(result)
-print(diag)                # Report(verdict='pass', ...)
-
-# statistical branch test
-report = dl.null_test(S, result)
-print(report.verdict)      # 'pass' | 'warn' | 'fail'</code></pre>
+px, lo, hi = dl.pixel_range(Y, height=100)       # map values to pixel rows
+result = dl.compute(px, width=24, height=100)    # the density grid
+print(f"Grid shape: {result.grid.shape}, column-0 sum: {result.grid[:, 0].sum():.1f}")
+print(dl.diagnostics(result, series=Y))          # is the chart interpretable?
+print(dl.null_test(Y, B=200, seed=0))            # is any branching real?</code></pre>
 <h2>What you should see</h2>
-<pre><code>Report(verdict='pass', n_checks=2, formal_checks=2)
-  sparse_cols : pass  (0.000 < 0.10)  — fraction of live-series columns < 5
-  branch_lrt  : pass  (p=0.68)        — mixture-LRT p-value</code></pre>
+<pre><code>Grid shape: (100, 24), column-0 sum: 500.0
+verdict: pass
+  pass  sparse_cols: 0  — all columns have &gt;= 5 live series
+  pass  gap_frac: 0  — gap fraction 0.0% &lt;= 30%
+verdict: pass
+  pass  min_data: 500  — 500 series &gt;= 500; sufficient for ≥ 0.80 power at a 2-SD branch
+  pass  branch_lrt: 0.2289  — LRT = 2.961; year-shuffle p = 0.229. p = 0.229 &gt; 0.05; consistent with the null
+  fail  envelope [info]: 0.004975  — S1 = 17.109; p = 0.005. Informational: inflated type-I error for autocorrelated series (see HOW_TO_JUDGE.md).</code></pre>
 <div class="callout"><p><b>Next:</b> read <a href="judging.html">how to judge the output</a> before you trust a result.</p></div>
 </article>
 </main>

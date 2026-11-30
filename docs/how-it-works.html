@@ -43,8 +43,8 @@
 <h2 id="intuition">The intuition</h2>
 <p>Think of projecting every series onto a vertical strip for each time step. If you shade each pixel in proportion to how many series pass through it, you get a heatmap that shows the full marginal distribution at every step—not just the mean or the interquartile range. DenseLines does exactly this, but handles variable-length series (gaps become zero-density columns, not NaN), optional per-series weights, and an arbitrary x-axis mapping.</p>
 <figure>
-<div class="ph">Concept figure: a real plot from the package on SYNTHETIC data (or Grok Imagine art)</div>
-<figcaption><b>Figure 1.</b> Concept: each series traces a path from left to right; pixels on that path accumulate density. The result reveals the shape of the distribution at every time step.</figcaption>
+<img src="assets/concept.png" alt="Density chart of 500 synthetic random-walk series" style="width:100%;border-radius:12px">
+<figcaption><b>Figure 1.</b> Real output on SYNTHETIC data (500 random walks, no branch). Each series traces a path from left to right; pixels on that path accumulate density. The result reveals the shape of the distribution at every time step.</figcaption>
 </figure>
 <h2 id="math">The math</h2>
 <p>Write inline math as \( x_t \) and display math between double dollars:</p>
